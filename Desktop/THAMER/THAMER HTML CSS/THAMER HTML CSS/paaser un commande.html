@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TM-Shop | Vêtements pour Hommes</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .conditional-field {
+            display: none;
+        }
+
+        .conditional-field.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bienvenue à TM-Shop</h1>
+        <p>Découvrez nos collections élégantes pour hommes</p>
+    </header>
+
+    <nav>
+        <button onclick="window.location.href='index.html'">Accueil</button>
+        <button onclick="window.location.href='nouveates.html'">Nouveautés</button>
+        <button onclick="window.location.href='vetements.html'">Vêtements</button>
+        <button onclick="window.location.href='paaser une commande.html'">Passer une commande</button>
+        <button onclick="window.location.href='reviews.html'">Reviews</button>
+        <button onclick="window.location.href='info.html'">Infos de Boutique</button>
+        <button onclick="window.location.href='login.html'" class="auth-btn">Connexion</button>
+        <button onclick="window.location.href='signup.html'" class="auth-btn-secondary">Inscription</button>
+    </nav>
+    </nav>
+
+    <div id="commande" class="order-section">
+        <h2>Passer une Commande</h2>
+        <form>
+            <label for="name">Nom Complet :</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="address">Adresse de Livraison :</label>
+            <textarea id="address" name="address" rows="4" required></textarea>
+
+            <label for="product">Produit :</label>
+            <select id="product" name="product" onchange="document.querySelectorAll('.conditional-field').forEach(e => e.classList.remove('active')); document.getElementById(this.value + '-field').classList.add('active');">
+                <option value="" disabled selected>Choisir un produit</option>
+                <option value="blouson">Blousons</option>
+                <option value="pull">Pull</option>
+                <option value="pantalon">Pantalon</option>
+                <option value="chemise">Chemises</option>
+                <option value="costume">Costumes</option>
+                <option value="chaussures">Chaussures</option>
+                <option value="ceinture">Ceintures</option>
+                <option value="cravate">Cravates</option>
+            </select>
+
+            <!-- Champ Taille -->
+            <div id="blouson-field" class="conditional-field">
+                <label for="size">Taille :</label>
+                <select id="size" name="size">
+                    <option value="m">M</option>
+                    <option value="l">L</option>
+                    <option value="xl">XL</option>
+                    <option value="xxl">XXL</option>
+                    <option value="3xl">3XL</option>
+                </select>
+            </div>
+            <div id="pull-field" class="conditional-field">
+                <label for="size">Taille :</label>
+                <select id="size" name="size">
+                    <option value="m">M</option>
+                    <option value="l">L</option>
+                    <option value="xl">XL</option>
+                    <option value="xxl">XXL</option>
+                    <option value="3xl">3XL</option>
+                </select>
+            </div>
+            <div id="pantalon-field" class="conditional-field">
+                <label for="size">Taille :</label>
+                <select id="size" name="size">
+                    <option value="m">M</option>
+                    <option value="l">L</option>
+                    <option value="xl">XL</option>
+                    <option value="xxl">XXL</option>
+                    <option value="3xl">3XL</option>
+                </select>
+            </div>
+            <div id="chemise-field" class="conditional-field">
+                <label for="size">Taille :</label>
+                <select id="size" name="size">
+                    <option value="m">M</option>
+                    <option value="l">L</option>
+                    <option value="xl">XL</option>
+                    <option value="xxl">XXL</option>
+                    <option value="3xl">3XL</option>
+                </select>
+            </div>
+            <div id="costume-field" class="conditional-field">
+                <label for="size">Taille :</label>
+                <select id="size" name="size">
+                    <option value="m">M</option>
+                    <option value="l">L</option>
+                    <option value="xl">XL</option>
+                    <option value="xxl">XXL</option>
+                    <option value="3xl">3XL</option>
+                </select>
+            </div>
+
+            <!-- Champ Pointure -->
+            <div id="chaussures-field" class="conditional-field">
+                <label for="shoe-size">Pointure :</label>
+                <select id="shoe-size" name="shoe-size">
+                    <option value="40">40</option>
+                    <option value="41">41</option>
+                    <option value="42">42</option>
+                    <option value="43">43</option>
+                    <option value="44">44</option>
+                </select>
+            </div>
+
+            <!-- Champ Longueur -->
+            <div id="ceinture-field" class="conditional-field">
+                <label for="belt-length">Longueur :</label>
+                <select id="belt-length" name="belt-length">
+                    <option value="1m">1 mètre</option>
+                    <option value="1.5m">1.5 mètres</option>
+                </select>
+            </div>
+
+            <!-- Champ Cravate -->
+            <div id="cravate-field" class="conditional-field">
+                <p>Aucune mesure nécessaire pour les cravates.</p>
+            </div>
+
+            <label for="quantity">Quantité :</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+
+            <label for="shipping">Frais de Livraison :</label>
+            <p>7 DT</p>
+
+            <button type="submit">Confirmer la Commande</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 TM-Shop. Tous droits réservés.</p>
+        <p><a href="#">Contactez-nous</a> | <a href="tel:+216 28 287 012">Appelez-nous</a></p>
+    </footer>
+</body>
+</html>

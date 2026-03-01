@@ -1,0 +1,24 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Cache et temporaires
+*.tmp
+*.temp
+.cache/
+
+# Configurations locales
+.vscode/settings.json
+.idea/
+
+# Node modules (si vous ajoutez Node plus tard)
+node_modules/
+
+# Fichiers de sauvegarde
+*~
+*.bak
+*.swp

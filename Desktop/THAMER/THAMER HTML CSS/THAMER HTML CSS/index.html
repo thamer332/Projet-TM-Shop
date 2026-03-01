@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TM-Shop | Vêtements pour Hommes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Bienvenue à TM-Shop</h1>
+        <p>Découvrez nos collections élégantes pour hommes</p>
+    </header>
+
+    <nav>
+        <button onclick="window.location.href='index.html'">Accueil</button>
+        <button onclick="window.location.href='nouveates.html'">Nouveautés</button>
+        <button onclick="window.location.href='vetements.html'">Vêtements</button>
+        <button onclick="window.location.href='paaser un commande.html'">Passer une commande</button>
+        <button onclick="window.location.href='reviews.html'">Reviews</button>
+        <button onclick="window.location.href='info.html'">Infos de Boutique</button>
+        <button onclick="window.location.href='login.html'" class="auth-btn">Connexion</button>
+        <button onclick="window.location.href='signup.html'" class="auth-btn-secondary">Inscription</button>
+        <button onclick="openCart()" class="cart-btn">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <!-- Hero Section with Animation -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h2 class="hero-title">Collection Printemps 2026</h2>
+            <p class="hero-subtitle">Élégance & Style pour Hommes</p>
+            <button class="hero-btn" onclick="window.location.href='vetements.html'">Découvrir</button>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section class="promo-section">
+        <h2 class="section-title">🔥 Promotions Exceptionnelles 🔥</h2>
+        <div class="promo-slider">
+            <div class="clothing-grid">
+                <div class="clothing-item promo-item" data-name="Blouson Élégant" data-price="105">
+                    <div class="promo-badge">-30%</div>
+                    <img src="images/blouson.png" alt="Blousons" width="200" height="200">
+                    <h3>Blouson Élégant</h3>
+                    <div class="price-container">
+                        <span class="original-price">150 DT</span>
+                        <span class="promo-price">105 DT</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Blouson Élégant', 105, 'images/blouson.png')">
+                        Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="clothing-item promo-item" data-name="Ceinture Premium" data-price="30">
+                    <div class="promo-badge">-25%</div>
+                    <img src="images/ceinture.png" alt="Ceintures" width="200" height="200">
+                    <h3>Ceinture Premium</h3>
+                    <div class="price-container">
+                        <span class="original-price">40 DT</span>
+                        <span class="promo-price">30 DT</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Ceinture Premium', 30, 'images/ceinture.png')">
+                        Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="clothing-item promo-item" data-name="Chaussures Chic" data-price="140">
+                    <div class="promo-badge hot-deal">HOT</div>
+                    <img src="images/chaussures.png" alt="Chaussures" width="200" height="200">
+                    <h3>Chaussures Chic</h3>
+                    <div class="price-container">
+                        <span class="original-price">200 DT</span>
+                        <span class="promo-price">140 DT</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Chaussures Chic', 140, 'images/chaussures.png')">
+                        Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="clothing-item promo-item" data-name="Chemise Casual" data-price="64">
+                    <div class="promo-badge">-20%</div>
+                    <img src="images/chemises.png" alt="Chemises" width="200" height="200">
+                    <h3>Chemise Casual</h3>
+                    <div class="price-container">
+                        <span class="original-price">80 DT</span>
+                        <span class="promo-price">64 DT</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Chemise Casual', 64, 'images/chemises.png')">
+                        Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="clothing-item promo-item" data-name="Costume Luxe" data-price="260">
+                    <div class="promo-badge">-35%</div>
+                    <img src="images/costume.png" alt="Costumes" width="200" height="200">
+                    <h3>Costume Luxe</h3>
+                    <div class="price-container">
+                        <span class="original-price">400 DT</span>
+                        <span class="promo-price">260 DT</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Costume Luxe', 260, 'images/costume.png')">
+                        Ajouter au panier
+                    </button>
+                </div>
+
+                <div class="clothing-item promo-item" data-name="Pull Confort" data-price="102">
+                    <div class="promo-badge">-15%</div>
+                    <img src="images/pull.png" alt="Pulls" width="200" height="200">
+                    <h3>Pull Confort</h3>
+                    <div class="price-container">
+                        <span class="original-price">120 DT</span>
+                        <span class="promo-price">102 DT</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Pull Confort', 102, 'images/pull.png')">
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <h2 class="section-title">Nos Catégories</h2>
+        <div class="categories-grid">
+            <div class="category-card" onclick="window.location.href='modeles costumes.html'">
+                <img src="images/costume.png" alt="Costumes">
+                <div class="category-overlay">
+                    <h3>Costumes</h3>
+                </div>
+            </div>
+            <div class="category-card" onclick="window.location.href='modeles chemises.html'">
+                <img src="images/chemises.png" alt="Chemises">
+                <div class="category-overlay">
+                    <h3>Chemises</h3>
+                </div>
+            </div>
+            <div class="category-card" onclick="window.location.href='modeles chaussures.html'">
+                <img src="images/chaussures.png" alt="Chaussures">
+                <div class="category-overlay">
+                    <h3>Chaussures</h3>
+                </div>
+            </div>
+            <div class="category-card" onclick="window.location.href='modeles blousson.html'">
+                <img src="images/blouson.png" alt="Blousons">
+                <div class="category-overlay">
+                    <h3>Blousons</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Mon Panier</h2>
+                <button class="close-cart" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be added here dynamically -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">0 DT</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Commander</button>
+                <button class="clear-cart-btn" onclick="clearCart()">Vider le panier</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 TM-Shop. Tous droits réservés.</p>
+        <p><a href="mailto:bousbiathamer@gmail.com">Contactez-nous</a> | <a href="tel:+216 28 287 012">Appelez-nous</a></p>
+    </footer>
+
+    <script>
+        // Shopping Cart System
+        let cart = JSON.parse(localStorage.getItem('tmshop_cart')) || [];
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (totalItems > 0) {
+                cartCount.style.display = 'flex';
+            } else {
+                cartCount.style.display = 'none';
+            }
+        }
+
+        function addToCart(name, price, image) {
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('tmshop_cart', JSON.stringify(cart));
+            updateCartDisplay();
+            showNotification('✓ Produit ajouté au panier !');
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = 'flex';
+            displayCartItems();
+        }
+
+        function closeCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = 'none';
+        }
+
+        function displayCartItems() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart">Votre panier est vide</p>';
+                cartTotal.textContent = '0 DT';
+                return;
+            }
+            
+            let total = 0;
+            cartItemsContainer.innerHTML = '';
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p class="cart-item-price">${item.price} DT</p>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button onclick="updateQuantity(${index}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="updateQuantity(${index}, 1)">+</button>
+                    </div>
+                    <div class="cart-item-total">${itemTotal} DT</div>
+                    <button class="remove-item" onclick="removeFromCart(${index})">🗑️</button>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = total + ' DT';
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            localStorage.setItem('tmshop_cart', JSON.stringify(cart));
+            updateCartDisplay();
+            displayCartItems();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('tmshop_cart', JSON.stringify(cart));
+            updateCartDisplay();
+            displayCartItems();
+        }
+
+        function clearCart() {
+            if (confirm('Voulez-vous vraiment vider votre panier ?')) {
+                cart = [];
+                localStorage.setItem('tmshop_cart', JSON.stringify(cart));
+                updateCartDisplay();
+                displayCartItems();
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide !');
+                return;
+            }
+            
+            localStorage.setItem('tmshop_checkout', JSON.stringify(cart));
+            window.location.href = 'paaser un commande.html';
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Close cart when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) {
+                closeCart();
+            }
+        }
+
+        // Initialize cart display
+        updateCartDisplay();
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.clothing-item, .category-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
